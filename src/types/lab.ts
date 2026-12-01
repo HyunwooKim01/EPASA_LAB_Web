@@ -74,8 +74,11 @@ export interface ResearchDetail {
 
 export interface NewsItem {
   id: string;
-  date: string;
+  date: string;              // "2026-12-01" 형식
   content: string;
+  type?: 'award' | 'news';   // 'award'면 메인 화면 맨 위에 수상 카드로 강조 (생략하면 일반 소식)
+  link?: string;             // 관련 기사·논문 링크 (선택)
+  image?: string;            // 사진 경로, 예: "images/news/award.jpg" (선택, 수상 카드에 표시)
 }
 
 export interface LabData {
