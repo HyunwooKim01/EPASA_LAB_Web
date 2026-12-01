@@ -164,6 +164,15 @@ export const LAB_DATA: LabData = {
       category: "domestic-conference",
       tags: ["Excellence Award", "KV Cache", "Multimodal"]
     },
+    {
+      id: "dc3",
+      title: "스토리지 기반 엣지 비전 언어 모델을 위한 객체 인지형 KV 그룹 선택 기법",
+      authors: "Hyunwoo Kim, Myeongwoon Jeon",
+      venue: "2026 Korea Multimedia Society Fall Conference, AI Special Session (Jeju, Korea)",
+      year: 2026,
+      category: "domestic-conference",
+      tags: ["KV Cache", "Edge AI", "VLM", "Storage"]
+    },
 
     // 🌟 US Patents
     {
@@ -260,7 +269,7 @@ export const LAB_DATA: LabData = {
         linkedin: "#"
       },
       publicationIds: [
-        "dc1", "dc2",
+        "dc1", "dc2", "dc3",
         "j1", "j2", 
         "c1", "c2", "c3", "c4", "c5", "c6", 
         "pat1", "pat2", "pat3", "pat4", "pat5", "pat6", "pat7", "pat8"
@@ -308,7 +317,7 @@ export const LAB_DATA: LabData = {
       image: "images/MSstudent_Kim.jpg",
       bio: "1st year M.S. Student Dong-A Univ.",
       email: "2671530@donga.ac.kr",
-      publicationIds: ["p1"]
+      publicationIds: ["dc3"]
     },
     {
       id: "m3",
@@ -371,6 +380,13 @@ export const LAB_DATA: LabData = {
       content: "Chaejung Lim and Prof. Myeongwoon Jeon received the Excellence Award at the 2026 KMMS Fall Conference",
       description: "2026 한국멀티미디어학회 추계학술발표대회에서 우수상을 수상했습니다.\n\n논문 제목: 이중 라우팅 기반 멀티모달 KV 캐시 압축 오버헤드 감소 기법\n저자: 임채정, 전명운 (동아대학교)\n학회: 2026 한국멀티미디어학회 추계학술발표대회 (제주대학교 아라컨벤션홀, 2026.11.19–21)",
       image: "images/news/kmms2026-excellence-award.jpg"
+    },
+    {
+      id: "kmms2026-ai-session",
+      date: "2026-11-20",
+      type: "paper",
+      content: "Hyunwoo Kim presented a paper at the AI Special Session of the 2026 KMMS Fall Conference",
+      description: "2026 한국멀티미디어학회 추계학술발표대회 인공지능 연구회 특별세션에서 논문을 발표했습니다.\n\n논문 제목: 스토리지 기반 엣지 비전 언어 모델을 위한 객체 인지형 KV 그룹 선택 기법\n저자: 김현우, 전명운 (동아대학교)\n세션: 인공지능 연구회 특별세션 (2026.11.20 15:00–16:50)\n장소: 제주대학교 아라컨벤션홀 세미나실Ⅱ"
     }
   ],
   contact: {
