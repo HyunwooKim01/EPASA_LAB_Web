@@ -13,7 +13,7 @@ export default function MembersHubPage({ members }: { members: Member[] }) {
     "Postdoctoral Researcher",
     "Ph.D. Student",
     "M.S. Student",
-    "Undergraduate Student",
+    "Undergraduate Researcher",
     "Alumni"
   ];
 
