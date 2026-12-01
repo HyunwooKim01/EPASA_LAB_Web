@@ -145,6 +145,26 @@ export const LAB_DATA: LabData = {
       tags: ["Flash Memory"]
     },
 
+    // 🌟 Domestic Conferences
+    {
+      id: "dc1",
+      title: "엣지환경의 Qwen2.5-VL 비전인코더를 위한 출력동등성보존 RoPE 커널",
+      authors: "Jihwan Park, Myeongwoon Jeon",
+      venue: "2026 Korea Multimedia Society Fall Conference (Jeju, Korea)",
+      year: 2026,
+      category: "domestic-conference",
+      tags: ["Best Paper Award", "Edge AI", "VLM"]
+    },
+    {
+      id: "dc2",
+      title: "이중 라우팅 기반 멀티모달 KV 캐시 압축 오버헤드 감소 기법",
+      authors: "Chaejung Lim, Myeongwoon Jeon",
+      venue: "2026 Korea Multimedia Society Fall Conference (Jeju, Korea)",
+      year: 2026,
+      category: "domestic-conference",
+      tags: ["Excellence Award", "KV Cache", "Multimodal"]
+    },
+
     // 🌟 US Patents
     {
       id: "pat1",
@@ -240,6 +260,7 @@ export const LAB_DATA: LabData = {
         linkedin: "#"
       },
       publicationIds: [
+        "dc1", "dc2",
         "j1", "j2", 
         "c1", "c2", "c3", "c4", "c5", "c6", 
         "pat1", "pat2", "pat3", "pat4", "pat5", "pat6", "pat7", "pat8"
@@ -296,7 +317,7 @@ export const LAB_DATA: LabData = {
       image: "images/student.png",
       bio: "4th-year, Electronic Eng. Dong-A Univ.",
       email: ".",
-      publicationIds: ["p1"]
+      publicationIds: ["dc1"]
     },
     {
       id: "m4",
@@ -306,7 +327,7 @@ export const LAB_DATA: LabData = {
       image: "images/student.png",
       bio: "3rd-year, AI. Dong-A Univ.",
       email: "a01042920043@gmail.com",
-      publicationIds: ["p1"]
+      publicationIds: ["dc2"]
     },
     {
       id: "m5",
@@ -336,18 +357,20 @@ export const LAB_DATA: LabData = {
   ],
   news: [
     {
-      id: "n1",
-      date: "2026-12-01",
-      type: "paper",
-      content: "Paper accepted to KCC 2026",
-      description: "상세 페이지에 나올 본문입니다.\n줄바꿈은 이렇게 합니다.",
-      image: "images/news/kcc2026.jpg",
-      link: "https://..."
+      id: "kmms2026-best-paper",
+      date: "2026-11-20",
+      type: "award",
+      content: "Jihwan Park and Prof. Myeongwoon Jeon received the Best Paper Award (NIA) at the 2026 KMMS Fall Conference",
+      description: "2026년도 한국멀티미디어학회 추계학술발표대회에서 발표한 논문이 연구 내용이 독창적이고 ICT 분야 발전에 기여한 우수한 논문으로 선정되어, 한국지능정보사회진흥원(NIA) 원장 명의의 우수논문상(Best Paper Award)을 수상했습니다.\n\n논문 제목: 엣지환경의 Qwen2.5-VL 비전인코더를 위한 출력동등성보존 RoPE 커널\n저자: 박지환, 전명운 (동아대학교)\n학회: 2026 한국멀티미디어학회 추계학술발표대회 (제주대학교 아라컨벤션홀, 2026.11.19–21)",
+      image: "images/news/kmms2026-best-paper.jpg"
     },
     {
-      id: "n2",
-      date: "2024-02-15",
-      content: "example"
+      id: "kmms2026-excellence-award",
+      date: "2026-11-20",
+      type: "award",
+      content: "Chaejung Lim and Prof. Myeongwoon Jeon received the Excellence Award at the 2026 KMMS Fall Conference",
+      description: "2026 한국멀티미디어학회 추계학술발표대회에서 우수상을 수상했습니다.\n\n논문 제목: 이중 라우팅 기반 멀티모달 KV 캐시 압축 오버헤드 감소 기법\n저자: 임채정, 전명운 (동아대학교)\n학회: 2026 한국멀티미디어학회 추계학술발표대회 (제주대학교 아라컨벤션홀, 2026.11.19–21)",
+      image: "images/news/kmms2026-excellence-award.jpg"
     }
   ],
   contact: {
