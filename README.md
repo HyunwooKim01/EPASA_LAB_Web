@@ -33,7 +33,9 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
 | `src/App.tsx` | 페이지 구성(메인 화면 순서, 주소) | 거의 없음 |
 | `src/components/Navbar.tsx` | 상단 메뉴 | 거의 없음 |
 | `src/components/Hero.tsx` | 메인 대문 이미지·연구실 이름·최신 소식 한 줄 | 거의 없음 (내용은 `labData.ts`) |
-| `src/components/NewsSection.tsx` | News 섹션 (메인 화면, `/news` 페이지), 수상 카드 | 거의 없음 |
+| `src/components/NewsSection.tsx` | 메인 화면 News 미리보기 (최신 3건 카드) | 거의 없음 |
+| `src/pages/NewsPage.tsx`, `NewsDetailPage.tsx` | News 전체 목록 / 상세 페이지 | 거의 없음 |
+| `src/utils/news.ts` | 뉴스 종류(award/paper/member/news)별 이름·색 | 거의 없음 |
 | `src/components/ResearchSection.tsx` | Research 화면 | 거의 없음 |
 | `src/components/PublicationsSection.tsx` | Publications 화면 (카테고리 탭, 검색) | 거의 없음 |
 | `src/pages/MembersHubPage.tsx` | Members 목록 화면 (직책별 묶기) | 거의 없음 |
@@ -121,41 +123,63 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
       ],
 ```
 
-### 3-3. 뉴스·수상 소식 (`news`)
+### 3-3. 뉴스 (`news`) — 논문, 수상, 멤버 소식 등
 
-**날짜 최신순으로 자동 정렬**되므로 파일 안의 순서는 상관없습니다. 소식은 이렇게 표시됩니다.
+**날짜 최신순으로 자동 정렬**되므로 파일 안의 순서는 상관없습니다. 소식은 여기에 나옵니다.
 
-- **대문 사진 아래쪽**: 가장 최근 소식 1건이 한 줄로 뜨고, 누르면 News 섹션으로 내려갑니다.
-- **메인 화면 News 섹션**: 최신 5건이 나옵니다(상단 메뉴의 News로도 이동 가능). 5건이 넘으면 **View all news** 버튼이 생깁니다.
-- **`/news` 페이지**: 전체 소식이 나옵니다.
+| 위치 | 내용 |
+|---|---|
+| 대문 사진 아래쪽 | 가장 최근 소식 1건 (누르면 상세 페이지) |
+| 메인 화면 News 섹션 | 최신 3건을 카드로 (누르면 상세 페이지, **View all news** → 전체 목록) |
+| `/news` (상단 메뉴 News) | 전체 소식 목록, 종류별 탭 |
+| `/news/소식id` | 소식 상세 페이지 (본문, 사진, 링크, 이전/다음 소식) |
 
-**일반 소식**
+**가장 간단한 형태** (제목만):
 
 ```ts
     {
       id: "n3",
       date: "2026-12-01",
-      content: "소식 내용"
+      type: "paper",
+      content: "Paper accepted to KCC 2026"
     },
 ```
 
-**수상 소식**: `type: "award"`를 넣으면 News 섹션 맨 위 **AWARDS & HONORS** 칸에 트로피 카드로 크게 표시됩니다(최신 3건). 아래 소식 목록에도 트로피 아이콘과 함께 나옵니다.
+**상세 페이지까지 채운 형태**:
 
 ```ts
     {
       id: "n4",
       date: "2026-11-28",
       type: "award",
-      content: "Hyunwoo Kim, 2026 OO학회 추계학술대회 우수논문상 수상",
-      link: "https://...",
-      image: "images/news/2026-award.jpg"
+      content: "Hyunwoo Kim received the Best Paper Award at KCC 2026",
+      description: "2026 한국컴퓨터종합학술대회(KCC)에서 우수논문상을 수상했습니다.\n\n논문 제목: ...",
+      image: "images/news/2026-kcc-award.jpg",
+      gallery: ["images/news/2026-kcc-1.jpg", "images/news/2026-kcc-2.jpg"],
+      link: "https://..."
     },
 ```
 
-- `date`는 반드시 `"YYYY-MM-DD"` 형식으로 적습니다(정렬 기준).
-- `link`(기사·논문 등)는 없으면 줄을 지웁니다. 있으면 카드를 눌렀을 때 그 링크가 열립니다.
-- **사진**: `image: "images/news/파일이름.jpg"`를 추가하면 수상 카드 위쪽(일반 소식은 목록 오른쪽 작은 사진)에 나옵니다. 사진 파일은 GitHub에서 `public/images/news/` 폴더에 올립니다(1. 사진 올리기 참고). 파일 이름은 영어·숫자·하이픈만 쓰세요. 가로 사진(4:3)이 가장 잘 맞고, 비율이 다르면 가운데 기준으로 잘립니다. 가로 1200px 정도로 줄여서 올리는 것을 권장합니다.
-- 수상한 논문은 `publications`에도 따로 추가하면 Publications 화면과 멤버 페이지에 같이 나옵니다.
+| 항목 | 필수 | 설명 |
+|---|---|---|
+| `id` | O | 겹치지 않는 이름. 상세 페이지 주소가 됩니다 (`/news/n4`) |
+| `date` | O | 반드시 `"YYYY-MM-DD"` 형식 (정렬 기준) |
+| `content` | O | 제목. 대문·카드·목록에 보이는 한 줄 |
+| `type` | | 아래 4개 중 하나. 생략하면 `"news"` |
+| `description` | | 상세 페이지 본문. 줄을 바꾸려면 `\n`, 한 줄 띄우려면 `\n\n` |
+| `image` | | 대표 사진. 카드·목록·상세 페이지 맨 위에 나옵니다 |
+| `gallery` | | 상세 페이지 아래쪽에 추가로 보여줄 사진들 |
+| `link` | | 관련 논문·기사 주소. 상세 페이지에 **View details** 버튼이 생깁니다 |
+
+| `type` 값 | 표시 | 이럴 때 |
+|---|---|---|
+| `"award"` | AWARD (금색, 트로피) | 수상, 장학금 선정 |
+| `"paper"` | PAPER (파란색) | 논문 accept·게재, 학회 발표 |
+| `"member"` | MEMBER (초록색) | 신입 멤버 합류, 졸업, 취업 |
+| `"news"` | NEWS (회색) | 그 외 (과제 선정, 세미나, 행사 등) |
+
+- **사진**: GitHub에서 `public/images/news/` 폴더에 올리고 `"images/news/파일이름.jpg"`로 적습니다(1. 사진 올리기 참고). 파일 이름은 영어·숫자·하이픈만 쓰세요. 휴대폰 원본은 용량이 크므로 가로 1200px 정도로 줄여서 올리는 것을 권장합니다.
+- 논문 소식은 `publications`에도 따로 추가해야 Publications 화면과 멤버 페이지에 나옵니다.
 
 ### 3-4. 프로젝트 (`projects`)
 

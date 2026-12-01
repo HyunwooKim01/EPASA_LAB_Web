@@ -72,13 +72,18 @@ export interface ResearchDetail {
   }[];
 }
 
+// 소식 종류: 목록·대문에 AWARD / PAPER / MEMBER / NEWS 표시로 나옵니다.
+export type NewsType = 'news' | 'award' | 'paper' | 'member';
+
 export interface NewsItem {
   id: string;
-  date: string;              // "2026-12-01" 형식
-  content: string;
-  type?: 'award' | 'news';   // 'award'면 메인 화면 맨 위에 수상 카드로 강조 (생략하면 일반 소식)
+  date: string;              // "2026-12-01" 형식 (최신순 정렬 기준)
+  content: string;           // 제목: 대문·목록에 보이는 한 줄
+  type?: NewsType;           // 생략하면 'news'
+  description?: string;      // 상세 페이지 본문 (선택, 줄바꿈은 \n)
+  image?: string;            // 대표 사진, 예: "images/news/award.jpg" (선택)
+  gallery?: string[];        // 상세 페이지에 추가로 보여줄 사진들 (선택)
   link?: string;             // 관련 기사·논문 링크 (선택)
-  image?: string;            // 사진 경로, 예: "images/news/award.jpg" (선택, 수상 카드·뉴스 목록에 표시)
 }
 
 export interface LabData {

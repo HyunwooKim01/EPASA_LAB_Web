@@ -14,6 +14,8 @@ import Footer from './components/Footer';
 
 import MembersHubPage from './pages/MembersHubPage'; 
 import MemberDetailPage from './pages/MemberDetailPage'; 
+import NewsPage from './pages/NewsPage';
+import NewsDetailPage from './pages/NewsDetailPage';
 
 export default function App() {
   return (
@@ -31,8 +33,8 @@ export default function App() {
                   {/* 대문 이미지 */}
                   <Hero data={LAB_DATA} />
                   
-                  {/* News (최신 5개 + 수상 카드). 더 있으면 View all → /news */}
-                  <NewsSection news={LAB_DATA.news} limit={5} />
+                  {/* News 미리보기 (최신 3개). 카드 클릭 → 상세, View all → /news */}
+                  <NewsSection news={LAB_DATA.news} limit={3} />
 
                   {/* 간단한 랩실 소개 */}
                   <section className="py-24 bg-slate-50">
@@ -110,8 +112,9 @@ export default function App() {
               } 
             />
             
-            {/* News 전체 페이지 */}
-            <Route path="/news" element={<div className="pt-24 pb-12"><NewsSection news={LAB_DATA.news} /></div>} />
+            {/* News 전체 목록 / 상세 페이지 */}
+            <Route path="/news" element={<NewsPage news={LAB_DATA.news} />} />
+            <Route path="/news/:id" element={<NewsDetailPage news={LAB_DATA.news} />} />
 
             {/* 4. Publications 페이지 */}
             <Route path="/publications" element={<div className="pt-24 pb-12"><PublicationsSection publications={LAB_DATA.publications} /></div>} />
