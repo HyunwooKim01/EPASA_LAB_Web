@@ -337,8 +337,12 @@ export const LAB_DATA: LabData = {
   news: [
     {
       id: "n1",
-      date: "2026-02-23",
-      content: "First Lab Meeting!!."
+      date: "2026-12-01",
+      type: "paper",
+      content: "Paper accepted to KCC 2026",
+      description: "상세 페이지에 나올 본문입니다.\n줄바꿈은 이렇게 합니다.",
+      image: "images/news/kcc2026.jpg",
+      link: "https://..."
     },
     {
       id: "n2",
