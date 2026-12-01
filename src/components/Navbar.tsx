@@ -21,6 +21,7 @@ export default function Navbar() {
   // 🌟 Contact 링크를 메인 홈 화면의 #contact 앵커로 변경했습니다.
   const navLinks = [
     { name: 'Home', path: '/' },
+    { name: 'News', path: '/#news', type: 'anchor' }, // 메인 화면의 News 섹션으로 이동
     { name: 'Research', path: '/research' },
     { name: 'Publications', path: '/publications' },
     { name: 'Members', path: '/members' },
