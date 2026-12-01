@@ -50,7 +50,7 @@ export default function Hero({ data }: { data: LabData }) {
         </motion.div>
       </div>
 
-      {/* 최신 소식: 클릭하면 상세 페이지로 이동 */}
+      {/* 최신 소식: 클릭하면 News 목록(/news)으로 이동 */}
       {latest && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -59,7 +59,7 @@ export default function Hero({ data }: { data: LabData }) {
           className="absolute bottom-10 inset-x-0 mx-auto z-10 w-[calc(100%-3rem)] max-w-2xl"
         >
           <Link
-            to={`/news/${latest.id}`}
+            to="/news"
             className="group flex items-center gap-3 px-4 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition-colors"
           >
             <span className="flex-shrink-0 px-3 py-0.5 rounded-full bg-white text-navy text-xs font-bold tracking-wider">
