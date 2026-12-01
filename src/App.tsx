@@ -1,10 +1,11 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import { Calendar, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { LAB_DATA } from './labData';
 
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import NewsSection from './components/NewsSection';
 import ResearchSection from './components/ResearchSection';
 import PublicationsSection from './components/PublicationsSection';
 import ProjectsSection from './components/ProjectsSection';
@@ -30,24 +31,8 @@ export default function App() {
                   {/* 대문 이미지 */}
                   <Hero data={LAB_DATA} />
                   
-                  {/* 최신 뉴스 */}
-                  <section className="py-8 bg-white border-b border-slate-100 shadow-sm relative z-10">
-                    <div className="max-w-7xl mx-auto px-6">
-                      <div className="flex items-center space-x-4 overflow-x-auto pb-2 scrollbar-hide">
-                        <div className="flex-shrink-0 flex items-center space-x-2 px-4 py-1.5 bg-navy/5 text-navy rounded-full font-bold text-sm">
-                          <Calendar size={16} />
-                          <span>LATEST NEWS</span>
-                        </div>
-                        {LAB_DATA.news.map(item => (
-                          <div key={item.id} className="flex-shrink-0 flex items-center space-x-3 text-sm">
-                            <span className="text-slate-400 font-mono">{item.date}</span>
-                            <span className="text-slate-700 font-medium">{item.content}</span>
-                            <span className="text-slate-200">|</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </section>
+                  {/* 최신 뉴스 (수상 소식은 카드로 강조) */}
+                  <NewsSection news={LAB_DATA.news} />
 
                   {/* 간단한 랩실 소개 */}
                   <section className="py-24 bg-slate-50">
