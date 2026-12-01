@@ -120,9 +120,11 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
       ],
 ```
 
-### 3-3. 뉴스 (`news`)
+### 3-3. 뉴스·수상 소식 (`news`)
 
-메인 화면 상단 LATEST NEWS 줄에 **적힌 순서대로** 나옵니다. 최신 소식을 맨 위에 추가하세요.
+메인 화면 LATEST NEWS 줄에 **날짜 최신순으로 자동 정렬**되어 나옵니다. 파일 안의 순서는 상관없습니다.
+
+**일반 소식**
 
 ```ts
     {
@@ -131,6 +133,22 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
       content: "소식 내용"
     },
 ```
+
+**수상 소식**: `type: "award"`를 넣으면 메인 화면 대문 바로 아래 **AWARDS & HONORS** 칸에 트로피 카드로 크게 표시됩니다(최신 3건). LATEST NEWS 줄에도 트로피 아이콘과 함께 나옵니다.
+
+```ts
+    {
+      id: "n4",
+      date: "2026-11-28",
+      type: "award",
+      content: "Hyunwoo Kim, 2026 OO학회 추계학술대회 우수논문상 수상",
+      link: "https://..."
+    },
+```
+
+- `date`는 반드시 `"YYYY-MM-DD"` 형식으로 적습니다(정렬 기준).
+- `link`(기사·논문·상장 사진 등)는 없으면 줄을 지웁니다. 있으면 카드를 눌렀을 때 그 링크가 열립니다.
+- 수상한 논문은 `publications`에도 따로 추가하면 Publications 화면과 멤버 페이지에 같이 나옵니다.
 
 ### 3-4. 프로젝트 (`projects`)
 
