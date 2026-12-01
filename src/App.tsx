@@ -31,8 +31,8 @@ export default function App() {
                   {/* 대문 이미지 */}
                   <Hero data={LAB_DATA} />
                   
-                  {/* 최신 뉴스 (수상 소식은 카드로 강조) */}
-                  <NewsSection news={LAB_DATA.news} />
+                  {/* News (최신 5개 + 수상 카드). 더 있으면 View all → /news */}
+                  <NewsSection news={LAB_DATA.news} limit={5} />
 
                   {/* 간단한 랩실 소개 */}
                   <section className="py-24 bg-slate-50">
@@ -110,6 +110,9 @@ export default function App() {
               } 
             />
             
+            {/* News 전체 페이지 */}
+            <Route path="/news" element={<div className="pt-24 pb-12"><NewsSection news={LAB_DATA.news} /></div>} />
+
             {/* 4. Publications 페이지 */}
             <Route path="/publications" element={<div className="pt-24 pb-12"><PublicationsSection publications={LAB_DATA.publications} /></div>} />
 
