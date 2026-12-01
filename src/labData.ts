@@ -323,7 +323,7 @@ export const LAB_DATA: LabData = {
       id: "m3",
       name: "Jihwan Park",
       role: "Undergraduate Researcher",
-      image: "images/student.png",
+      image: "images/Researcher_Park.jpg",
       bio: "4th-year, Electronic Eng. Dong-A Univ.",
       email: ".",
       publicationIds: ["dc1"]
@@ -365,6 +365,14 @@ export const LAB_DATA: LabData = {
     }
   ],
   news: [
+    {
+      id: "2026-ai-innovation-week-future-day",
+      date: "2026-11-03",
+      type: "award",
+      content: "HyeonA Jeon, Jihwan Park, and Chaejung Lim received the Excellence Award at Dong-A University AI Innovation Week Future Day",
+      description: "2026 동아대학교 AI Innovation Week Future Day에서 우수상을 수상했습니다.\n\n과제명: Fault-Tolerant 제어 기반 임베디드 Physical AI 로봇 시스템 연구\n참여: 전현아, 박지환, 임채정\n일시: 2026년 11월 3일(화)",
+      image: "images/news/2026-ai-innovation-week-future-day.jpg"
+    },
     {
       id: "kmms2026-best-paper",
       date: "2026-11-20",
