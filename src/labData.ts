@@ -324,7 +324,7 @@ export const LAB_DATA: LabData = {
       name: "Chaejung Lim",
       role: "Undergraduate Researcher",
       shortIntro: "좋은 연구자가 되기 위해 최선을 다하겠습니다.",
-      image: "images/student.png",
+      image: "images/Researcher_Lim.jpg",
       bio: "3rd-year, AI. Dong-A Univ.",
       email: "a01042920043@gmail.com",
       publicationIds: ["dc2"]
