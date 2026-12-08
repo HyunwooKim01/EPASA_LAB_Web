@@ -88,6 +88,16 @@ export const LAB_DATA: LabData = {
       category: "intl-journal",
       tags: ["Flash Memory"]
     },
+    {
+      id: "j3",
+      title: "Programmable State Distribution: Reliability-Oriented Distribution Shaping for High-Level NAND Flash Memory",
+      authors: "Myeongwoon Jeon",
+      venue: "IEEE Access, vol. 14, pp. 186403–186411",
+      year: 2026,
+      category: "intl-journal",
+      link: "https://doi.org/10.1109/ACCESS.2026.3757895",
+      tags: ["NAND Flash", "Reliability", "Constrained Coding"]
+    },
 
     // 🌟 International Conferences
     {
@@ -270,7 +280,7 @@ export const LAB_DATA: LabData = {
       },
       publicationIds: [
         "dc1", "dc2", "dc3",
-        "j1", "j2", 
+        "j1", "j2", "j3", 
         "c1", "c2", "c3", "c4", "c5", "c6", 
         "pat1", "pat2", "pat3", "pat4", "pat5", "pat6", "pat7", "pat8"
       ],
@@ -365,6 +375,14 @@ export const LAB_DATA: LabData = {
     }
   ],
   news: [
+    {
+      id: "2026-ieee-access-psd",
+      date: "2026-11-27",
+      type: "paper",
+      content: "Prof. Myeongwoon Jeon's paper on programmable state distribution for NAND flash memory was published in IEEE Access",
+      description: "전명운 교수님의 논문이 IEEE Access에 게재되었습니다.\n\n논문 제목: Programmable State Distribution: Reliability-Oriented Distribution Shaping for High-Level NAND Flash Memory\n게재: IEEE Access, vol. 14, pp. 186403–186411 (2026.11.27 온라인 게재)\n\n셀당 저장 비트 수가 늘어날수록 NAND 플래시의 상태별 신뢰도 차이가 커지는 문제에 대해, 컨트롤러에서 상태 점유 분포를 신뢰도 설계 변수로 다루는 PSD(Programmable State Distribution) 기법을 제안했습니다. 32-state PLC 리텐션 모델 실험에서 균일 분포 대비 RBER 지표를 약 42.6% 줄였습니다.",
+      link: "https://doi.org/10.1109/ACCESS.2026.3757895"
+    },
     {
       id: "2026-ai-innovation-week-future-day",
       date: "2026-11-03",
