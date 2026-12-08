@@ -40,7 +40,8 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
 | `src/components/PublicationsSection.tsx` | Publications 화면 (카테고리 탭, 검색) | 거의 없음 |
 | `src/pages/MembersHubPage.tsx` | Members 목록 화면 (직책별 묶기) | 거의 없음 |
 | `src/pages/MemberDetailPage.tsx` | 멤버 상세 화면 (학력, 경력, 논문) | 거의 없음 |
-| `src/components/ProjectsSection.tsx` | Projects 화면 | 거의 없음 |
+| `src/components/ProjectsSection.tsx` | Projects 화면 (과제 카드) | 거의 없음 |
+| `src/pages/ProjectDetailPage.tsx` | 과제 상세 페이지 | 거의 없음 |
 | `src/components/ContactSection.tsx`, `Footer.tsx` | 연락처, 하단 | 거의 없음 |
 
 ---
@@ -181,19 +182,47 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
 - **사진**: GitHub에서 `public/images/news/` 폴더에 올리고 `"images/news/파일이름.jpg"`로 적습니다(1. 사진 올리기 참고). 파일 이름은 영어·숫자·하이픈만 쓰세요. 휴대폰 원본은 용량이 크므로 가로 1200px 정도로 줄여서 올리는 것을 권장합니다.
 - 논문 소식은 `publications`에도 따로 추가해야 Publications 화면과 멤버 페이지에 나옵니다.
 
-### 3-4. 프로젝트 (`projects`)
+### 3-4. 프로젝트·과제 (`projects`)
+
+Projects 화면에 카드로 나오고(진행 중 과제가 먼저), 카드를 누르면 과제 상세 페이지(`/projects/과제id`)로 이동합니다.
 
 ```ts
     {
-      id: "pr3",
+      id: "nrf-2027-edge-ai",
       title: "과제명",
-      description: "과제 설명",
-      image: "https://... 또는 images/파일.jpg",
-      status: "ongoing"
+      description: "카드와 상세 페이지 맨 위에 나오는 2~3줄 요약",
+      image: "images/projects/파일이름.jpg",
+      status: "ongoing",
+      program: "한국연구재단 기초연구사업",
+      period: "2027.03 – 2028.02",
+      tags: ["Edge AI", "KV Cache"],
+      memberIds: ["m1", "m2"],
+      background: "연구 배경",
+      objective: "연구 목표",
+      tasks: [
+        "주요 연구 내용 1",
+        "주요 연구 내용 2"
+      ],
+      impact: "기대 효과",
+      relatedNewsIds: ["관련 소식 id"]
     },
 ```
 
-`status`는 `"ongoing"`(진행 중) 또는 `"completed"`(완료) 중 하나입니다.
+| 항목 | 필수 | 설명 |
+|---|---|---|
+| `id` | O | 겹치지 않는 이름. 상세 페이지 주소가 됩니다 |
+| `title`, `description`, `image` | O | 과제명, 요약, 대표 사진 |
+| `status` | O | `"ongoing"`(진행 중) 또는 `"completed"`(완료) |
+| `program` | | 지원 기관·사업명 |
+| `period` | | 수행 기간 |
+| `tags` | | 키워드 |
+| `memberIds` | | 참여 멤버의 `id` (`members`에 있는 `"m1"`, `"m3"` 등). 상세 페이지에 사진과 함께 나오고 멤버 페이지로 연결됩니다 |
+| `background`, `objective`, `impact` | | 배경, 목표, 기대 효과. 줄바꿈은 `\n`, 문단 나눔은 `\n\n` |
+| `tasks` | | 주요 연구 내용 (글머리 기호 목록) |
+| `relatedNewsIds` | | 과제로 받은 상, 발표 등 관련 소식의 `id`. 상세 페이지 Achievements에 나옵니다 |
+
+- 연구비 금액이나 과제번호는 보통 공개하지 않습니다.
+- 기업 과제는 기업명·세부 내용 공개 여부를 교수님께 확인한 뒤 적어주세요.
 
 ### 3-5. 연구 분야
 

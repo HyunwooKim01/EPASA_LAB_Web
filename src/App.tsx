@@ -16,6 +16,7 @@ import MembersHubPage from './pages/MembersHubPage';
 import MemberDetailPage from './pages/MemberDetailPage'; 
 import NewsPage from './pages/NewsPage';
 import NewsDetailPage from './pages/NewsDetailPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 
 export default function App() {
   return (
@@ -127,6 +128,7 @@ export default function App() {
 
             {/* 7. Projects 페이지 */}
             <Route path="/projects" element={<div className="pt-24 pb-12"><ProjectsSection projects={LAB_DATA.projects} /></div>} />
+            <Route path="/projects/:id" element={<ProjectDetailPage projects={LAB_DATA.projects} members={LAB_DATA.members} news={LAB_DATA.news} />} />
             
             {/* 🌟 기존의 독립된 Contact 페이지 라우트는 삭제했습니다. */}
           </Routes>

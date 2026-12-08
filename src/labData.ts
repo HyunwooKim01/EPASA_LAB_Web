@@ -360,18 +360,29 @@ export const LAB_DATA: LabData = {
   ],
   projects: [
     {
-      id: "pr1",
-      title: "예시 과제",
-      description: "진행 중 과제",
-      image: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&q=80&w=800",
-      status: "ongoing"
-    },
-    {
-      id: "pr2",
-      title: "예시 과제",
-      description: "완료 된 과제",
-      image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
-      status: "completed"
+      id: "sw-ax-fault-tolerant-robot",
+      title: "Fault-Tolerant 제어 기반 분산 임베디드 Physical AI 로봇 시스템 연구",
+      description: "로봇팔 기반 분산 임베디드 시스템(Jetson, MCU)에서 비전 AI와 VLA(Vision-Language-Action)를 활용해 액추에이터 고장을 인지하고, 작업 맥락을 해석해 제어를 재구성하는 통합형 fault-tolerant Physical AI 로봇 시스템을 연구했습니다.",
+      image: "images/news/2026-ai-innovation-week-future-day.jpg",
+      status: "completed",
+      program: "동아대학교 SW중심대학사업 산학협력 AX R&D 프로젝트",
+      period: "2026.05 – 2026.10",
+      tags: ["Physical AI", "Fault-Tolerant Control", "VLA", "Embedded Systems", "Robot Arm"],
+      memberIds: ["m5", "m4", "m3"],
+      background: "최근 로봇 기술은 단순 자동화를 넘어 환경을 이해하고 상황에 맞게 행동을 결정하는 Physical AI로 발전하고 있음. 특히 Vision-Language-Action(VLA) 기반 모델은 시각 정보와 작업 맥락을 통합하여 로봇의 행동을 결정하는 새로운 접근 방식으로 주목받고 있음. 이와 함께 휴머노이드 및 서비스 로봇과 같이 다수의 액추에이터와 센서를 포함하는 복잡한 로봇 시스템이 확산되면서, 일부 구성 요소의 고장 상황에서도 안정적으로 동작할 수 있는 fault-tolerant 제어 기술의 중요성이 증가하고 있음.\n\n그러나 기존 fault-tolerant 제어는 저수준 센서 기반 이상 탐지 및 보상에 집중되어 있어 작업 맥락을 반영한 유연한 대응에 한계가 있음. 또한 로봇 시스템은 GPU 기반 AI 보드와 MCU 기반 제어 보드가 결합된 분산 임베디드 구조로 구성되지만, 고장 인지부터 판단, 제어 재구성까지를 통합한 구조는 부족한 상황임. 특히 실제 산업 현장에서는 전력과 연산 자원이 제한되므로, 고성능 인지와 실시간 제어를 동시에 만족시키는 저전력·고효율 설계가 중요한 요구사항으로 부각되고 있음.\n\n따라서 비전 및 VLA 기반 인지와 fault-tolerant 제어를 결합하고, 이를 분산 임베디드 환경에서 통합하는 Physical AI 로봇 제어 프레임워크의 개발이 필요함.",
+      objective: "로봇팔 기반 시스템에서 분산 임베디드 구조와 비전 AI 및 VLA를 활용하여 액추에이터 고장 상황을 인지하고, 작업 맥락을 이해하며, 이를 기반으로 제어를 재구성하는 통합형 fault-tolerant Physical AI 로봇 시스템을 구현함.\n\n기존의 저수준 센서 기반 고장 대응을 넘어, 시각 정보와 작업 의도를 통합적으로 이해하는 인지–판단–제어 통합 폐루프 구조를 구현함. 또한 엣지 환경에서의 저전력·고효율 연산을 고려하여, 고성능 AI 처리와 실시간 제어를 분산 배치하는 구조를 설계함.",
+      tasks: [
+        "분산 임베디드 환경에서 각 노드(Jetson, MCU 등)의 역할 기반 연산 분산 및 통신 구조 설계",
+        "액추에이터 및 센서 상태 기반의 저수준 fault detection 기법 개발",
+        "임베디드 비전 AI를 활용한 작업 상태 및 환경 기반 고장 인지 (context-aware fault detection)",
+        "VLA 기반의 작업 맥락 이해 및 고장 상황 해석 (task-aware fault reasoning)",
+        "고장 및 작업 맥락을 반영한 제어 재구성(Control Reconfiguration) 및 적응형 제어 알고리즘 개발",
+        "비전 인지, VLA 기반 판단, 제어 재구성으로 이어지는 폐루프 통합 구조 구현",
+        "저전력 엣지 AI 환경에서의 연산 최적화 및 에너지 효율 기반 시스템 설계",
+        "실제 로봇팔 및 다수 임베디드 보드를 활용한 실증 및 성능 평가"
+      ],
+      impact: "본 과제 수행을 통해 고장 상황에서도 작업 수행이 가능한 고신뢰성 로봇 제어 기술과 분산 임베디드 기반 Physical AI 시스템 설계 역량을 확보함. 비전 및 VLA 기반 작업 이해를 통해 고장을 작업 맥락에서 해석·대응함으로써 기존 대비 높은 자율성과 유연성을 제공함. 또한 지역 제조업의 자동화 및 스마트화를 지원하고, 설비 고장에 따른 생산 중단 최소화와 운영 효율 향상에 기여함.\n\n아울러 학부생 중심의 실증형 연구를 통해 로봇, 임베디드, AI 융합 역량을 갖춘 실무형 인재를 양성하고, 산학 협력 및 기술 확산 기반을 마련함.",
+      relatedNewsIds: ["2026-ai-innovation-week-future-day"]
     }
   ],
   news: [
