@@ -77,6 +77,8 @@ Publications 화면(**Publications (2026~)**)에는 **2026년 이후 실적만**
 | `link` | DOI 등 논문 주소. 없으면 이 줄을 지웁니다 |
 | `tags` | 연구 키워드, 수상 내역 (예: `"Best Paper Award"`). 없으면 `[]` |
 
+**특허**도 같은 형식으로 넣습니다. `venue`에 `"US Patent Application, Pub. No. ..."`(공개) 또는 `"US Patent No. ..."`(등록)처럼 적고, `tags`에 `"Patent"`를 넣어주세요.
+
 **멤버 페이지에 논문 연결하기:** 학생 멤버의 `publicationIds`에 논문 `id`를 추가합니다.
 예: `publicationIds: ["dc1", "p2027-01"]`
 (`authors`에 멤버 `name`과 똑같은 이름이 들어 있으면 자동으로도 연결됩니다.)
