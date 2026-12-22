@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 // 🌟 Quote 아이콘이 맨 끝에 추가되었습니다!
 import { ArrowLeft, Mail, GraduationCap, Linkedin, Github, ExternalLink, ScrollText, BriefcaseBusiness, Quote } from 'lucide-react';
 import { Member, Publication } from '../types/lab';
+import { sortPublications } from '../components/PublicationsSection';
 
 export default function MemberDetailPage({ members, publications }: { members: Member[], publications: Publication[] }) {
   const { id } = useParams<{ id: string }>();
@@ -23,10 +24,14 @@ export default function MemberDetailPage({ members, publications }: { members: M
   }
 
   // 해당 멤버의 출판물 필터링
-  const memberPubs = publications.filter(pub => 
+  const memberPubs = sortPublications(publications.filter(pub => 
     selectedMember.publicationIds?.includes(pub.id) || 
     pub.authors.includes(selectedMember.name)
-  );
+  ));
+
+  // Google Scholar 링크가 있는 멤버(예: 교수님)는 논문 목록 대신 Scholar 링크를 보여줍니다.
+  const scholarUrl =
+    selectedMember.links?.scholar && selectedMember.links.scholar !== '#' ? selectedMember.links.scholar : undefined;
 
   return (
     // 네비게이션 바 여백 pt-24
@@ -193,43 +198,63 @@ export default function MemberDetailPage({ members, publications }: { members: M
             <section className="bg-white p-10 rounded-3xl shadow-lg border border-slate-100">
               <h2 className="text-3xl font-bold text-navy mb-8 flex items-center space-x-3 border-b border-slate-100 pb-5">
                 <ScrollText size={32} className="text-navy-light mr-1" />
-                Selected Publications
+                Publications
               </h2>
               
-              <div className="space-y-5">
-                {memberPubs.length === 0 ? (
-                  <div className="text-center py-16 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
-                    <p className="text-slate-500 italic text-lg">No publications listed yet.</p>
-                  </div>
-                ) : (
-                  memberPubs.map(pub => (
-                    <div key={pub.id} className="p-6 border border-slate-100 rounded-2xl hover:border-navy/30 hover:shadow-md transition-all bg-slate-50/50 flex space-x-5">
-                      {/* 출판물 아이콘 */}
-                      <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-navy/5 text-navy flex items-center justify-center border border-navy/10">
-                        <ScrollText size={24} />
-                      </div>
-                      
-                      {/* 출판물 상세 정보 */}
-                      <div className="flex-grow">
-                        <div className="flex justify-between items-start mb-3">
-                          <h5 className="font-bold text-slate-800 text-lg leading-tight pr-4">{pub.title}</h5>
-                          {pub.link && (
-                            <a href={pub.link} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-navy flex-shrink-0 bg-white p-2 rounded-md shadow-sm transition-colors">
-                              <ExternalLink size={18} />
-                            </a>
-                          )}
-                        </div>
-                        <p className="text-base text-slate-600 mb-3 leading-relaxed">{pub.authors}</p>
-                        <div className="flex items-center space-x-2 text-base text-slate-500">
-                          <span className="font-bold text-navy-dark">{pub.venue}</span>
-                          <span>•</span>
-                          <span>{pub.year}</span>
-                        </div>
-                      </div>
+              {scholarUrl ? (
+                <a
+                  href={scholarUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group flex items-center justify-between gap-6 p-8 rounded-2xl border border-slate-100 bg-slate-50/50 hover:border-navy/30 hover:shadow-md transition-all"
+                >
+                  <div className="flex items-center gap-5">
+                    <div className="flex-shrink-0 w-14 h-14 rounded-xl bg-navy/5 text-navy flex items-center justify-center border border-navy/10">
+                      <GraduationCap size={28} />
                     </div>
-                  ))
-                )}
-              </div>
+                    <div>
+                      <p className="font-bold text-slate-800 text-lg group-hover:text-navy transition-colors">Google Scholar</p>
+                      <p className="text-slate-500">See the full list of publications on Google Scholar.</p>
+                    </div>
+                  </div>
+                  <ExternalLink size={22} className="flex-shrink-0 text-slate-400 group-hover:text-navy transition-colors" />
+                </a>
+              ) : (
+                <div className="space-y-5">
+                  {memberPubs.length === 0 ? (
+                    <div className="text-center py-16 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+                      <p className="text-slate-500 italic text-lg">No publications listed yet.</p>
+                    </div>
+                  ) : (
+                    memberPubs.map(pub => (
+                      <div key={pub.id} className="p-6 border border-slate-100 rounded-2xl hover:border-navy/30 hover:shadow-md transition-all bg-slate-50/50 flex space-x-5">
+                        {/* 출판물 아이콘 */}
+                        <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-navy/5 text-navy flex items-center justify-center border border-navy/10">
+                          <ScrollText size={24} />
+                        </div>
+                        
+                        {/* 출판물 상세 정보 */}
+                        <div className="flex-grow">
+                          <div className="flex justify-between items-start mb-3">
+                            <h5 className="font-bold text-slate-800 text-lg leading-tight pr-4">{pub.title}</h5>
+                            {pub.link && (
+                              <a href={pub.link} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-navy flex-shrink-0 bg-white p-2 rounded-md shadow-sm transition-colors">
+                                <ExternalLink size={18} />
+                              </a>
+                            )}
+                          </div>
+                          <p className="text-base text-slate-600 mb-3 leading-relaxed">{pub.authors}</p>
+                          <div className="flex items-center space-x-2 text-base text-slate-500">
+                            <span className="font-bold text-navy-dark">{pub.venue}</span>
+                            <span>•</span>
+                            <span>{pub.year}</span>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
             </section>
           </div>
         </motion.div>

@@ -31,20 +31,13 @@ export interface Member {
   career?: Career[];
 }
 
-export type PublicationCategory =
-  | 'intl-journal'
-  | 'intl-conference'
-  | 'domestic-journal'
-  | 'domestic-conference'
-  | 'patent';
-
 export interface Publication {
   id: string;
   title: string;
   authors: string;
   venue: string;
   year: number;
-  category: PublicationCategory; // 👈 추가
+  date?: string;   // "2026-11-27" 형식 (선택). 같은 연도 안에서 최신순 정렬에 사용
   link?: string;
   tags: string[];
 }

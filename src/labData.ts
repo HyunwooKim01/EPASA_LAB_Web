@@ -69,100 +69,24 @@ export const LAB_DATA: LabData = {
     }
   ],
   publications: [
-    // 🌟 International Journal Papers
-    {
-      id: "j1",
-      title: "Adaptive Interference Mitigation for Multilevel Memory Devices",
-      authors: "Myeongwoon Jeon, Kyungchul Kim, Sungkyu Chung, Seungjae Chung, Beomju Shin, Jungwoo Lee",
-      venue: "IEICE Transactions Fundamentals of Electronics, Communications and Computer Sciences",
-      year: 2011,
-      category: "intl-journal",
-      tags: ["Memory Devices"]
-    },
-    {
-      id: "j2",
-      title: "Bidirectional Limited-Magnitude Error Correction Codes for Flash Memories",
-      authors: "Myeongwoon Jeon, Jungwoo Lee",
-      venue: "IEICE Transactions on Fundamentals of Electronics, Communications and Computer Sciences",
-      year: 2013,
-      category: "intl-journal",
-      tags: ["Flash Memory"]
-    },
+    // 최신순 자동 정렬 (date → year 기준). 파일 안 순서는 상관없습니다.
     {
       id: "j3",
       title: "Programmable State Distribution: Reliability-Oriented Distribution Shaping for High-Level NAND Flash Memory",
       authors: "Myeongwoon Jeon",
       venue: "IEEE Access, vol. 14, pp. 186403–186411",
       year: 2026,
-      category: "intl-journal",
+      date: "2026-11-27",
       link: "https://doi.org/10.1109/ACCESS.2026.3757895",
       tags: ["NAND Flash", "Reliability", "Constrained Coding"]
     },
-
-    // 🌟 International Conferences
-    {
-      id: "c1",
-      title: "SNR Adaptive Limited Constellation Sphere Decoding",
-      authors: "Myeongwoon Jeon, Jungwoo Lee",
-      venue: "IEEE Vehicular Technology Conference (Anchorage, USA)",
-      year: 2009,
-      category: "intl-conference",
-      tags: ["Decoding"]
-    },
-    {
-      id: "c2",
-      title: "Interference Compensation Technique for Multilevel Flash Memory",
-      authors: "Myeongwoon Jeon, Kyungchul Kim, Beomju Shin, Jungwoo Lee",
-      venue: "IEEE Midwest Symposium on Circuits and Systems (Seoul, Korea)",
-      year: 2011,
-      category: "intl-conference",
-      tags: ["Flash Memory"]
-    },
-    {
-      id: "c3",
-      title: "Limited magnitude error location parity check codes for flash memories",
-      authors: "Myeongwoon Jeon, Kyungchul Kim, Beomju Shin, Jungwoo Lee",
-      venue: "IEEE Midwest Symposium on Circuits and Systems (Boise, USA)",
-      year: 2012,
-      category: "intl-conference",
-      tags: ["Flash Memory"]
-    },
-    {
-      id: "c4",
-      title: "Interference reduction modulation based on chirp spread spectrum for capsule endoscopy",
-      authors: "Myeongwoon Jeon, Sungkyoo Chung, Beomju Shin, Jungwoo Lee",
-      venue: "IEEE Workshop on Signal Processing Systems (Quebec, Canada)",
-      year: 2012,
-      category: "intl-conference",
-      tags: ["Signal Processing"]
-    },
-    {
-      id: "c5",
-      title: "On codes correcting bidirectional limited-magnitude errors for flash memories",
-      authors: "Myeongwoon Jeon, Jungwoo Lee",
-      venue: "International Symposium on Information Theory and Its Applications (Honolulu, USA)",
-      year: 2012,
-      category: "intl-conference",
-      tags: ["Flash Memory"]
-    },
-    {
-      id: "c6",
-      title: "Cell to cell interference mitigation techniques for flash memory",
-      authors: "Myeongwoon Jeon, Jungwoo Lee",
-      venue: "Non-volatile Memories Workshop (San Diego, USA)",
-      year: 2013,
-      category: "intl-conference",
-      tags: ["Flash Memory"]
-    },
-
-    // 🌟 Domestic Conferences
     {
       id: "dc1",
       title: "엣지환경의 Qwen2.5-VL 비전인코더를 위한 출력동등성보존 RoPE 커널",
       authors: "Jihwan Park, Myeongwoon Jeon",
       venue: "2026 Korea Multimedia Society Fall Conference (Jeju, Korea)",
       year: 2026,
-      category: "domestic-conference",
+      date: "2026-11-20",
       tags: ["Best Paper Award", "Edge AI", "VLM"]
     },
     {
@@ -171,7 +95,7 @@ export const LAB_DATA: LabData = {
       authors: "Chaejung Lim, Myeongwoon Jeon",
       venue: "2026 Korea Multimedia Society Fall Conference (Jeju, Korea)",
       year: 2026,
-      category: "domestic-conference",
+      date: "2026-11-20",
       tags: ["Excellence Award", "KV Cache", "Multimodal"]
     },
     {
@@ -180,90 +104,8 @@ export const LAB_DATA: LabData = {
       authors: "Hyunwoo Kim, Myeongwoon Jeon",
       venue: "2026 Korea Multimedia Society Fall Conference, AI Special Session (Jeju, Korea)",
       year: 2026,
-      category: "domestic-conference",
+      date: "2026-11-20",
       tags: ["KV Cache", "Edge AI", "VLM", "Storage"]
-    },
-
-    // 🌟 US Patents
-    {
-      id: "pat1",
-      title: "CONTROLLER, SEMICONDUCTOR MEMORY SYSTEM AND OPERATING METHOD THEREOF (US 11189350)",
-      authors: "Myeongwoon Jeon",
-      venue: "US Patent",
-      year: 2021,
-      category: "patent",
-      link: "https://patents.google.com/patent/US11189350",
-      tags: []
-    },
-    {
-      id: "pat2",
-      title: "Data storage device and operating method thereof (US 10916301)",
-      authors: "Myeongwoon Jeon",
-      venue: "US Patent",
-      year: 2021,
-      category: "patent",
-      link: "https://patents.google.com/patent/US10916301",
-      tags: []
-    },
-    {
-      id: "pat3",
-      title: "DATA STORAGE DEVICE AND OPERATING METHOD THEREOF INCLUDING READ ERROR CORRECTION (US 10001952)",
-      authors: "Myeongwoon Jeon",
-      venue: "US Patent",
-      year: 2018,
-      category: "patent",
-      link: "https://patents.google.com/patent/US10001952",
-      tags: []
-    },
-    {
-      id: "pat4",
-      title: "DATA STORAGE DEVICE AND OPERATING METHOD THEREOF (US 9741402)",
-      authors: "Myeongwoon Jeon",
-      venue: "US Patent",
-      year: 2017,
-      category: "patent",
-      link: "https://patents.google.com/patent/US9741402",
-      tags: []
-    },
-    {
-      id: "pat5",
-      title: "CONTROLLER, SEMICONDUCTOR MEMORY SYSTEM AND OPERATING METHOD THEREOF (US 9575833)",
-      authors: "Myeongwoon Jeon",
-      venue: "US Patent",
-      year: 2017,
-      category: "patent",
-      link: "https://patents.google.com/patent/US9575833",
-      tags: []
-    },
-    {
-      id: "pat6",
-      title: "DATA ENCODING METHOD FOR COMPRESSING DATA TO BE STORED, DATA STORAGE DEVICE WITH DATA ENCODER, AND OPERATING METHOD OF DATA STORAGE DEVICE (US 9473171)",
-      authors: "Myeongwoon Jeon",
-      venue: "US Patent",
-      year: 2016,
-      category: "patent",
-      link: "https://patents.google.com/patent/US9473171",
-      tags: []
-    },
-    {
-      id: "pat7",
-      title: "Data storage device and operating method thereof (US 9570189B1)",
-      authors: "Jae Yoon Lee, Hyung Min Lee, Myeong Woon Jeon",
-      venue: "US Patent",
-      year: 2017,
-      category: "patent",
-      link: "https://patents.google.com/patent/US9570189B1",
-      tags: []
-    },
-    {
-      id: "pat8",
-      title: "Operating method of memory system (US 10623025)",
-      authors: "Hyung Min Lee, Jae Yoon Lee, Myeong Woon Jeon",
-      venue: "US Patent",
-      year: 2020,
-      category: "patent",
-      link: "https://patents.google.com/patent/US10623025",
-      tags: []
     }
   ],
   members: [
@@ -275,15 +117,9 @@ export const LAB_DATA: LabData = {
       bio: "Assistant Professor of Department of Computer Engineering/AI, Dong-A Univ.",
       email: "mwjeon@dau.ac.kr",
       links: {
-        scholar: "#",
+        scholar: "https://scholar.google.com/citations?user=Nhd8bX4AAAAJ&hl=en",
         linkedin: "#"
       },
-      publicationIds: [
-        "dc1", "dc2", "dc3",
-        "j1", "j2", "j3", 
-        "c1", "c2", "c3", "c4", "c5", "c6", 
-        "pat1", "pat2", "pat3", "pat4", "pat5", "pat6", "pat7", "pat8"
-      ],
       // 상세 정보
       education: [
         {
@@ -354,8 +190,7 @@ export const LAB_DATA: LabData = {
       role: "Undergraduate Researcher",
       image: "images/Researcher_Jeon.jpg",
       bio: "3rd-year, AI. Dong-A Univ.",
-      email: "2443636@donga.ac.kr",
-      publicationIds: ["p1"]
+      email: "2443636@donga.ac.kr"
     }
   ],
   projects: [

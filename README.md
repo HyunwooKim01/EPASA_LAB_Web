@@ -37,7 +37,7 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
 | `src/pages/NewsPage.tsx`, `NewsDetailPage.tsx` | News 전체 목록 / 상세 페이지 | 거의 없음 |
 | `src/utils/news.ts` | 뉴스 종류(award/paper/member/news)별 이름·색 | 거의 없음 |
 | `src/components/ResearchSection.tsx` | Research 화면 | 거의 없음 |
-| `src/components/PublicationsSection.tsx` | Publications 화면 (카테고리 탭, 검색) | 거의 없음 |
+| `src/components/PublicationsSection.tsx` | Publications 화면 (최신순 목록, 검색) | 거의 없음 |
 | `src/pages/MembersHubPage.tsx` | Members 목록 화면 (직책별 묶기) | 거의 없음 |
 | `src/pages/MemberDetailPage.tsx` | 멤버 상세 화면 (학력, 경력, 논문) | 거의 없음 |
 | `src/components/ProjectsSection.tsx` | Projects 화면 (과제 카드) | 거의 없음 |
@@ -50,16 +50,19 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
 
 모든 항목은 `{ ... },` 묶음 하나가 1건입니다. **기존 묶음 하나를 통째로 복사해 붙여 넣고 값만 바꾸는 것**이 가장 안전합니다.
 
-### 3-1. 논문·특허 추가 (`publications`)
+### 3-1. 논문 추가 (`publications`)
+
+Publications 화면(**Publications (2026~)**)에는 **2026년 이후 실적만** 넣습니다. 이전 실적은 교수님 Google Scholar에서 볼 수 있습니다.
+저널·학회, 국내·국제 구분 없이 **최신 논문이 맨 위**에 오도록 자동 정렬되고, 연도별로 묶여서 나옵니다. 파일 안의 순서는 상관없습니다.
 
 ```ts
     {
-      id: "dc1",
+      id: "p2027-01",
       title: "논문 제목",
       authors: "Hyunwoo Kim, Myeongwoon Jeon",
       venue: "학회/저널 이름 (장소)",
-      year: 2026,
-      category: "domestic-conference",
+      year: 2027,
+      date: "2027-05-20",
       link: "https://...",
       tags: ["KV Cache", "Edge AI"]
     },
@@ -67,25 +70,18 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
 
 | 항목 | 설명 |
 |---|---|
-| `id` | 겹치면 안 되는 고유 이름. 아래 규칙 권장 |
-| `year` | 숫자라서 따옴표 없이 씁니다 (`2026`) |
-| `category` | 아래 5개 중 하나를 **정확히** 적어야 Publications 화면의 해당 탭에 나옵니다 |
-| `link` | 없으면 이 줄을 지웁니다 |
-| `tags` | 연구 키워드. 없으면 `[]` |
+| `id` | 겹치면 안 되는 고유 이름 (예: `p2027-01`, `p2027-02` …) |
+| `year` | 숫자라서 따옴표 없이 씁니다 (`2027`) |
+| `date` | 게재일·발표일 `"YYYY-MM-DD"`. 같은 해 안에서 최신순 정렬에 쓰입니다. 모르면 줄을 지워도 됩니다 |
+| `venue` | 학회·저널 이름. 국내/국제, 저널/학회 구분은 이름으로 알 수 있게 적습니다 |
+| `link` | DOI 등 논문 주소. 없으면 이 줄을 지웁니다 |
+| `tags` | 연구 키워드, 수상 내역 (예: `"Best Paper Award"`). 없으면 `[]` |
 
-| `category` 값 | 화면 탭 | `id` 규칙 예 |
-|---|---|---|
-| `"intl-journal"` | International Journals | `j1`, `j2` … |
-| `"intl-conference"` | International Conferences | `c1`, `c2` … |
-| `"domestic-journal"` | Domestic Journals | `dj1`, `dj2` … |
-| `"domestic-conference"` | Domestic Conferences | `dc1`, `dc2` … |
-| `"patent"` | Patents | `pat1`, `pat2` … |
-
-화면에서는 카테고리별로, 그리고 연도 최신순으로 자동 정렬되므로 파일 안의 순서는 상관없습니다.
-
-**멤버 페이지에 논문 연결하기:** 해당 멤버의 `publicationIds`에 논문 `id`를 추가합니다.
-예: `publicationIds: ["dc1", "j1", "j2"]`
+**멤버 페이지에 논문 연결하기:** 학생 멤버의 `publicationIds`에 논문 `id`를 추가합니다.
+예: `publicationIds: ["dc1", "p2027-01"]`
 (`authors`에 멤버 `name`과 똑같은 이름이 들어 있으면 자동으로도 연결됩니다.)
+
+**교수님 멤버 페이지**에는 논문 목록 대신 Google Scholar 링크가 나옵니다(`links.scholar`에 주소가 있으면 논문 목록 대신 Scholar 버튼이 표시됨).
 
 ### 3-2. 멤버 추가·수정 (`members`)
 
@@ -111,6 +107,7 @@ Edge Physical AI Systems Architecture Lab (동아대학교) 홈페이지 소스�
   `"Principal Investigator"`, `"Professor"`, `"Postdoctoral Researcher"`, `"Ph.D. Student"`, `"M.S. Student"`, `"Undergraduate Researcher"`, `"Alumni"`
 - 졸업한 멤버는 지우지 말고 `role`을 `"Alumni"`로 바꾸면 졸업생 칸으로 옮겨집니다.
 - `shortIntro`, `email`, `links`, `publicationIds`는 없으면 줄을 지워도 됩니다. `links` 안의 항목도 있는 것만 적으면 그 아이콘만 표시됩니다.
+- `links.scholar`(Google Scholar 주소)를 넣으면, 그 멤버 페이지의 Publications 칸은 논문 목록 대신 Scholar 링크로 바뀝니다.
 - 사진이 없으면 `"images/student.png"`(기본 이미지)를 씁니다.
 
 학력·경력(현재 교수님 항목에 사용 중)은 다음 형식으로 추가합니다. 위에 적은 것부터 화면에 나옵니다.
@@ -241,7 +238,7 @@ Projects 화면에 카드로 나오고(진행 중 과제가 먼저), 카드를 �
 - **쉼표**: 묶음 `{ ... }` 뒤와 각 줄 끝에 `,`가 있어야 합니다. 빠지면 배포가 실패합니다.
 - **따옴표**: 글자는 `"..."`로 감쌉니다. 내용 안에 `"`를 써야 하면 `\"`로 씁니다. 숫자(`year`)에는 따옴표를 쓰지 않습니다.
 - **`id` 중복**: 같은 종류 안에서 `id`가 겹치면 안 됩니다.
-- **철자**: `category`, `role`, `status`, `icon` 값은 위 목록과 대소문자까지 똑같아야 합니다.
+- **철자**: `role`, `status`, `type`, `icon` 값은 위 목록과 대소문자까지 똑같아야 합니다.
 
 ---
 
