@@ -106,6 +106,16 @@ export const LAB_DATA: LabData = {
       year: 2026,
       date: "2026-11-20",
       tags: ["KV Cache", "Edge AI", "VLM", "Storage"]
+    },
+    {
+      id: "pat2026-1",
+      title: "Storage Device, Controller and Memory Device",
+      authors: "Dong Young Seo, Hoon Cho, Myeongwoon Jeon",
+      venue: "US Patent Application, Pub. No. US 2026/0279429 A1",
+      year: 2026,
+      date: "2026-09-17",
+      link: "https://patents.justia.com/patent/20260279429",
+      tags: ["Patent", "NAND Flash", "Storage"]
     }
   ],
   members: [
