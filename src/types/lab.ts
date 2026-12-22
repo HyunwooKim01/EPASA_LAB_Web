@@ -38,6 +38,7 @@ export interface Publication {
   venue: string;
   year: number;
   date?: string;   // "2026-11-27" 형식 (선택). 같은 연도 안에서 최신순 정렬에 사용
+  labels?: string[]; // 제목 위 구분 표시, 예: ["SCI", "Journal"], ["Conference"], ["Patent"]
   link?: string;
   tags: string[];
 }

@@ -78,6 +78,7 @@ export const LAB_DATA: LabData = {
       year: 2026,
       date: "2026-11-27",
       link: "https://doi.org/10.1109/ACCESS.2026.3757895",
+      labels: ["SCI", "Journal"],
       tags: ["NAND Flash", "Reliability", "Constrained Coding"]
     },
     {
@@ -87,6 +88,7 @@ export const LAB_DATA: LabData = {
       venue: "2026 Korea Multimedia Society Fall Conference (Jeju, Korea)",
       year: 2026,
       date: "2026-11-20",
+      labels: ["Conference"],
       tags: ["Best Paper Award", "Edge AI", "VLM"]
     },
     {
@@ -96,6 +98,7 @@ export const LAB_DATA: LabData = {
       venue: "2026 Korea Multimedia Society Fall Conference (Jeju, Korea)",
       year: 2026,
       date: "2026-11-20",
+      labels: ["Conference"],
       tags: ["Excellence Award", "KV Cache", "Multimodal"]
     },
     {
@@ -105,6 +108,7 @@ export const LAB_DATA: LabData = {
       venue: "2026 Korea Multimedia Society Fall Conference, AI Special Session (Jeju, Korea)",
       year: 2026,
       date: "2026-11-20",
+      labels: ["Conference"],
       tags: ["KV Cache", "Edge AI", "VLM", "Storage"]
     },
     {
@@ -115,7 +119,8 @@ export const LAB_DATA: LabData = {
       year: 2026,
       date: "2026-09-17",
       link: "https://patents.justia.com/patent/20260279429",
-      tags: ["Patent", "NAND Flash", "Storage"]
+      labels: ["Patent"],
+      tags: ["NAND Flash", "Storage"]
     }
   ],
   members: [
@@ -149,6 +154,11 @@ export const LAB_DATA: LabData = {
         }
       ],
       career: [
+        {
+          title: "Dong-A University, Busan",
+          organization: "Assistant Professor, Department of Computer Engineering/AI",
+          period: "2025 - Present"
+        },
         {
           title: "Solidigm (formerly Intel)/ SK hynix America, California, US",
           organization: "Program Manager(Data center Engineering Group) / Director",

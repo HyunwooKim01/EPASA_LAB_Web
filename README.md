@@ -63,6 +63,7 @@ Publications 화면(**Publications (2026~)**)에는 **2026년 이후 실적만**
       venue: "학회/저널 이름 (장소)",
       year: 2027,
       date: "2027-05-20",
+      labels: ["Conference"],
       link: "https://...",
       tags: ["KV Cache", "Edge AI"]
     },
@@ -74,10 +75,11 @@ Publications 화면(**Publications (2026~)**)에는 **2026년 이후 실적만**
 | `year` | 숫자라서 따옴표 없이 씁니다 (`2027`) |
 | `date` | 게재일·발표일 `"YYYY-MM-DD"`. 같은 해 안에서 최신순 정렬에 쓰입니다. 모르면 줄을 지워도 됩니다 |
 | `venue` | 학회·저널 이름. 국내/국제, 저널/학회 구분은 이름으로 알 수 있게 적습니다 |
+| `labels` | 제목 위에 나오는 구분 표시. 저널은 `["SCI", "Journal"]`(또는 `"SCIE"`, `"KCI"`), 학회는 `["Conference"]`, 특허는 `["Patent"]` |
 | `link` | DOI 등 논문 주소. 없으면 이 줄을 지웁니다 |
 | `tags` | 연구 키워드, 수상 내역 (예: `"Best Paper Award"`). 없으면 `[]` |
 
-**특허**도 같은 형식으로 넣습니다. `venue`에 `"US Patent Application, Pub. No. ..."`(공개) 또는 `"US Patent No. ..."`(등록)처럼 적고, `tags`에 `"Patent"`를 넣어주세요.
+**특허**도 같은 형식으로 넣습니다. `venue`에 `"US Patent Application, Pub. No. ..."`(공개) 또는 `"US Patent No. ..."`(등록)처럼 적고, `labels`에 `"Patent"`를 넣어주세요.
 
 **멤버 페이지에 논문 연결하기:** 학생 멤버의 `publicationIds`에 논문 `id`를 추가합니다.
 예: `publicationIds: ["dc1", "p2027-01"]`
