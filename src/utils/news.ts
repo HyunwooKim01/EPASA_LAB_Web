@@ -15,6 +15,7 @@ export const toSrc = (path: string) =>
 export const NEWS_TYPES: Record<NewsType, { label: string; badge: string }> = {
   award: { label: 'Award', badge: 'bg-amber-100 text-amber-800' },
   paper: { label: 'Paper', badge: 'bg-blue-100 text-blue-800' },
+  patent: { label: 'Patent', badge: 'bg-violet-100 text-violet-800' },
   member: { label: 'Member', badge: 'bg-emerald-100 text-emerald-800' },
   news: { label: 'News', badge: 'bg-slate-100 text-slate-700' },
 };

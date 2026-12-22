@@ -232,6 +232,14 @@ export const LAB_DATA: LabData = {
   ],
   news: [
     {
+      id: "2026-us-patent-storage-device",
+      date: "2026-09-17",
+      type: "patent",
+      content: "Prof. Myeongwoon Jeon's US patent application on storage devices and controllers was published",
+      description: "전명운 교수님이 발명자로 참여한 미국 특허 출원이 공개되었습니다.\n\n특허명: Storage Device, Controller and Memory Device\n공개번호: US 2026/0279429 A1 (2026.09.17 공개)\n발명자: Dong Young Seo, Hoon Cho, Myeongwoon Jeon\n\n약한 워드라인 그룹의 에러 비트 수를 기준값과 비교한 결과를 바탕으로 데이터를 옮길 범위를 정하고, 해당 데이터를 미리 정한 공간으로 이동시켜 메모리 블록 리프레시를 더 효율적으로 수행하는 스토리지 장치 기술입니다.",
+      link: "https://patents.justia.com/patent/20260279429"
+    },
+    {
       id: "2026-ieee-access-psd",
       date: "2026-11-27",
       type: "paper",

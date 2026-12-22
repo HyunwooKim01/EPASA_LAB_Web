@@ -75,8 +75,8 @@ export interface ResearchDetail {
   }[];
 }
 
-// 소식 종류: 목록·대문에 AWARD / PAPER / MEMBER / NEWS 표시로 나옵니다.
-export type NewsType = 'news' | 'award' | 'paper' | 'member';
+// 소식 종류: 목록·대문에 AWARD / PAPER / PATENT / MEMBER / NEWS 표시로 나옵니다.
+export type NewsType = 'news' | 'award' | 'paper' | 'patent' | 'member';
 
 export interface NewsItem {
   id: string;
